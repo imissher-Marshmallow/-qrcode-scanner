@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Reader - Haneko</title>
+    <link rel="stylesheet" href="stylejet.css">
+    <script src="https://unpkg.com/html5-qrcode"></script>
+</head>
+<body>
+
+<div class="app-container">
+    <div class="app-header">
+        <div class="title-group">
+            <h1 data-i18n="title">Trình đọc QR</h1>
+            <h2 class="sub-title">By Haneko 👽</h2>
+        </div>
+        <div class="header-controls">
+            <button id="lang-switcher" class="icon-btn">🇻🇳</button>
+            <button id="theme-switcher" class="icon-btn">🌓</button>
+        </div>
+    </div>
+
+    <div class="input-group">
+        <label for="qr-input-file" class="custom-file-upload">
+            <span id="upload-icon"></span>
+            <span data-i18n="uploadBtn">Chọn hoặc kéo thả ảnh vào đây</span>
+        </label>
+        <input type="file" id="qr-input-file" accept="image/*" style="display:none;">
+    </div>
+
+    <div id="canvas-wrapper">
+        <div id="reader"></div>
+        <div id="drop-overlay">Thả ảnh để quét ngay</div>
+    </div>
+
+    <div class="result-section">
+        <label class="label-small" data-i18n="resultLabel">Kết quả giải mã:</label>
+        <textarea id="result-text" readonly placeholder="..." data-i18n-placeholder="resultPlaceholder"></textarea>
+    </div>
+
+    <button id="copy-trigger" class="hidden-btn" data-i18n="copyBtn">Sao chép nội dung</button>
+</div>
+
+    <script src="scriptbob.js"></script>
+</body>
+</html>
